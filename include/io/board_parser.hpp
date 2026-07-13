@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "../model/board.h"
+#include "../model/board.hpp"
 
 namespace kungfu_chess {
 

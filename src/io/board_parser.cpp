@@ -1,4 +1,4 @@
-#include "board_parser.h"
+#include "../../include/io/board_parser.hpp"
 #include <sstream>
 #include <stdexcept>
 

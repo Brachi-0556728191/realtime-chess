@@ -1,6 +1,6 @@
-#include "script_runner.hpp"
-#include "../io/board_parser.h"
-#include "../io/board_printer.h"
+#include "../../include/texttests/script_runner.hpp"
+#include "../../include/io/board_parser.hpp"
+#include "../../include/io/board_printer.hpp"
 #include <iostream>
 #include <sstream>
 

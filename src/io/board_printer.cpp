@@ -1,4 +1,4 @@
-#include "board_printer.h"
+#include "../../include/io/board_printer.hpp"
 #include <sstream>
 
 namespace kungfu_chess {

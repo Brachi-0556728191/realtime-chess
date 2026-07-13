@@ -1,4 +1,4 @@
-#include "script_parser.hpp"
+#include "../../include/texttests/script_parser.hpp"
 
 namespace kungfu_chess {
 

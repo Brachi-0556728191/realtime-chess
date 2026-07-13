@@ -1,6 +1,6 @@
 #pragma once
 #include <string>
-#include "../model/board.h"
+#include "../model/board.hpp"
 
 namespace kungfu_chess {
 

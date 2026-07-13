@@ -1,4 +1,4 @@
-#include "game_engine.hpp"
+#include "../../include/engine/game_engine.hpp"
 
 namespace kungfu_chess {
 

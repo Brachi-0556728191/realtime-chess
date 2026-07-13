@@ -1,4 +1,4 @@
-#include "board.h"
+#include "../../include/model/board.hpp"
 #include <stdexcept>
 
 namespace kungfu_chess {
