@@ -2,7 +2,7 @@
 #include <vector>
 #include <memory>
 #include <optional>
-#include "piece.h"
+#include "piece.hpp"
 
 namespace kungfu_chess {
 
@@ -30,6 +30,8 @@ public:
     bool is_in_bounds(const Position& pos) const;
     bool add_piece(std::unique_ptr<Piece> piece);
     const Piece* get_piece_at(const Position& pos) const;
+
+    void move_piece_instantly(const Position& from, const Position& to);
 };
 
 } // namespace kungfu_chess

@@ -35,4 +35,13 @@ const Piece* Board::get_piece_at(const Position& pos) const {
     return grid[pos.row][pos.col].get();
 }
 
+void Board::move_piece_instantly(const Position& from, const Position& to) {
+    if (!is_in_bounds(from) || !is_in_bounds(to)) return;
+    // העברת הבעלות על הפוינטר החכם לתא החדש (ודריסת מה שהיה שם)
+    grid[to.row][to.col] = std::move(grid[from.row][from.col]);
+    if (grid[to.row][to.col]) {
+        grid[to.row][to.col]->cell = to; // עדכון המיקום הפנימי של הכלי
+    }
+}
+
 } // namespace kungfu_chess
