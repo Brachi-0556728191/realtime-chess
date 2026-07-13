@@ -3,15 +3,15 @@
 
 namespace kungfu_chess {
 
-// Value Object המייצג משבצת על הלוח
 struct Position {
     int row;
     int col;
 
-    // אופרטור השוואה לבדיקת שוויון בין מיקומים (נדרש לפי הארכיטקטורה)
-    bool operator==(const Position& other) const = default;
+    // מימוש ידני פשוט שתואם לכל גרסאות ה-C++
+    bool operator==(const Position& other) const {
+        return row == other.row && col == other.col;
+    }
 
-    // ייצוג טקסטואלי קריא לטובת שגיאות
     std::string to_string() const {
         return "(" + std::to_string(row) + "," + std::to_string(col) + ")";
     }

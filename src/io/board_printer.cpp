@@ -3,36 +3,21 @@
 
 namespace kungfu_chess {
 
-char piece_info_to_char(PieceColor color, PieceKind kind) {
-    if (color == PieceColor::White) {
-        switch (kind) {
-            case PieceKind::King:   return 'K';
-            case PieceKind::Queen:  return 'Q';
-            case PieceKind::Rook:   return 'R';
-            case PieceKind::Bishop: return 'B';
-            case PieceKind::Knight: return 'N';
-            case PieceKind::Pawn:   return 'P';
-        }
-    } else {
-        switch (kind) {
-            case PieceKind::King:   return 'k';
-            case PieceKind::Queen:  return 'q';
-            case PieceKind::Rook:   return 'r';
-            case PieceKind::Bishop: return 'b';
-            case PieceKind::Knight: return 'n';
-            case PieceKind::Pawn:   return 'p';
-        }
-    }
-    return '.';
-}
-
 std::string BoardPrinter::print(const Board& board) {
     std::stringstream ss;
     for (int r = 0; r < board.get_height(); ++r) {
         for (int c = 0; c < board.get_width(); ++c) {
             const Piece* piece = board.get_piece_at(Position{r, c});
             if (piece) {
-                ss << piece_info_to_char(piece->color, piece->kind);
+                ss << (piece->color == PieceColor::White ? 'w' : 'b');
+                switch (piece->kind) {
+                    case PieceKind::King:   ss << 'K'; break;
+                    case PieceKind::Queen:  ss << 'Q'; break;
+                    case PieceKind::Rook:   ss << 'R'; break;
+                    case PieceKind::Bishop: ss << 'B'; break;
+                    case PieceKind::Knight: ss << 'N'; break;
+                    case PieceKind::Pawn:   ss << 'P'; break;
+                }
             } else {
                 ss << '.';
             }
