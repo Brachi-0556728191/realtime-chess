@@ -3,10 +3,24 @@
 #include "../../include/io/board_printer.hpp"
 #include <iostream>
 #include <sstream>
+#include <algorithm>
+
 
 namespace kungfu_chess {
 
-void ScriptRunner::process_line(const std::string& line) {
+// המימוש והאתחול של הבנאי קורים כאן ב-cpp:
+ScriptRunner::ScriptRunner() : controller(engine) {}
+
+// פונקציית עזר לניקוי רווחים ותווי קצה (כמו r\) מהשורות
+std::string trim(const std::string& str) {
+    size_t first = str.find_first_not_of(" \t\r\n");
+    if (first == std::string::npos) return "";
+    size_t last = str.find_last_not_of(" \t\r\n");
+    return str.substr(first, (last - first + 1));
+}
+
+void ScriptRunner::process_line(const std::string& raw_line) {
+    std::string line = trim(raw_line);
     if (line.empty()) return;
 
     if (line == "Board:") {
@@ -15,16 +29,14 @@ void ScriptRunner::process_line(const std::string& line) {
         accumulated_board_lines.clear();
         return;
     }
+    
     if (line == "Commands:") {
         reading_board = false;
         reading_commands = true;
         
         if (!accumulated_board_lines.empty()) {
             try {
-                // 1. הפארסר מייצר לוח גולמי מהטקסט
                 auto parsed_board = BoardParser::parse(accumulated_board_lines);
-                
-                // 2. מנוע המשחק מאתחל את ה-GameState פנימית עם הלוח שנוצר
                 engine.initialize_game(std::move(parsed_board));
             } catch (const std::exception& e) {
                 std::cout << e.what() << "\n";
@@ -41,24 +53,22 @@ void ScriptRunner::process_line(const std::string& line) {
     else if (reading_commands) {
         std::stringstream ss(line);
         std::string cmd_type;
-        ss >> cmd_type; // קריאת המילה הראשונה (click / wait / print)
+        ss >> cmd_type;
 
         if (cmd_type == "print") {
-            // וידוא שהפקודה המלאה היא "print board" ושהמנוע אותחל
-            if (line == "print board" && engine.is_initialized()) {
+            std::string target;
+            if (ss >> target && target == "board" && engine.is_initialized()) {
                 std::cout << BoardPrinter::print(engine.get_board());
             }
         } 
         else if (cmd_type == "click" && engine.is_initialized()) {
             int x, y;
-            // חילוץ בטוח של קואורדינטות הפיקסלים מהשורה
             if (ss >> x >> y) {
                 controller.handle_click(x, y);
             }
         } 
         else if (cmd_type == "wait" && engine.is_initialized()) {
             int ms;
-            // חילוץ בטוח של מספר המילישניות מהשורה
             if (ss >> ms) {
                 engine.advance_time(ms);
             }
