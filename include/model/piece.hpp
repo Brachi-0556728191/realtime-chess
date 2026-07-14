@@ -23,9 +23,8 @@ struct Piece {
     Position cell;
     PieceState state = PieceState::Idle;
 
-    // הוספת בנאי מפורש כדי ש-std::make_unique יעבוד בכל קומפיילר
-    Piece(std::string p_id, PieceColor p_color, PieceKind p_kind, Position p_cell)
-        : id(std::move(p_id)), color(p_color), kind(p_kind), cell(p_cell), state(PieceState::Idle) {}
+    // הצהרה על הבנאי בלבד
+    Piece(std::string p_id, PieceColor p_color, PieceKind p_kind, Position p_cell);
 };
 
 } // namespace kungfu_chess
