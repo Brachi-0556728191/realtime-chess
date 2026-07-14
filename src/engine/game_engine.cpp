@@ -1,4 +1,5 @@
 #include "../../include/engine/game_engine.hpp"
+#include "../../include/rules/rule_engine.hpp"
 
 namespace kungfu_chess {
 
@@ -21,9 +22,15 @@ Board& GameEngine::get_board_mutable() {
     return game_state->board;
 }
 
-// בקשת ביצוע תנועה (זמנית מיושמת מיידית)
+// בקשת ביצוע תנועה: מבצעת אימות חוקי צורה לפני הזזה
 void GameEngine::request_move(const Position& from, const Position& to) {
     if (!game_state) return;
+
+    MoveValidation validation = RuleEngine::validate_move(game_state->board, from, to);
+    if (!validation.is_valid) {
+        return;
+    }
+
     game_state->board.move_piece_instantly(from, to);
 }
 

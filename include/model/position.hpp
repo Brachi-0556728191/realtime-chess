@@ -7,8 +7,9 @@ struct Position {
     int row;
     int col;
 
-    // הצהרות על האופרטור ופונקציית העזר
+    // הצהרות על האופרטורים ופונקציית העזר
     bool operator==(const Position& other) const;
+    bool operator<(const Position& other) const;
     std::string to_string() const;
 };
 
